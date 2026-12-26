@@ -34,15 +34,7 @@ Version 8.2.2 stays on Maven Central, so existing builds keep working. The rest 
 ## About fluent-bdd
 
 [![Maven Central](https://img.shields.io/maven-central/v/io.github.theangrydev.fluentbdd/all.svg)](https://mvnrepository.com/artifact/io.github.theangrydev.fluentbdd/all)
-[![Javadoc](http://javadoc-badge.appspot.com/io.github.theangrydev.fluentbdd/all.svg?label=javadoc)](http://javadoc-badge.appspot.com/io.github.theangrydev.fluentbdd/all)
-[![Gitter](https://badges.gitter.im/fluent-bdd/Lobby.svg)](https://gitter.im/fluent-bdd/Lobby?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge)
-
-[![Build Status](https://travis-ci.org/theangrydev/fluent-bdd.svg?branch=master)](https://travis-ci.org/theangrydev/fluent-bdd)
 [![codecov](https://codecov.io/gh/theangrydev/fluent-bdd/branch/master/graph/badge.svg)](https://codecov.io/gh/theangrydev/fluent-bdd)
-[![Codacy Badge](https://api.codacy.com/project/badge/Grade/93ca6effd928494a92b974ca585a9b2a)](https://www.codacy.com/app/liam-williams/fluent-bdd?utm_source=github.com&amp;utm_medium=referral&amp;utm_content=theangrydev/fluent-bdd&amp;utm_campaign=Badge_Grade)
-[![codebeat badge](https://codebeat.co/badges/d3718741-f398-41e0-a8d8-d2cb40c8a4d9)](https://codebeat.co/projects/github-com-theangrydev-fluent-bdd)
-
-[![Quality Gate](https://sonarcloud.io/api/project_badges/quality_gate?project=io.github.theangrydev.fluentbdd:fluent-bdd)](https://sonarcloud.io/dashboard?id=io.github.theangrydev.fluentbdd:fluent-bdd)
 
 [Example:](https://github.com/theangrydev/fluent-bdd/blob/master/yatspec-extensions/src/test/java/acceptance/ExampleTest.java)
 ```java

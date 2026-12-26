@@ -1,15 +1,40 @@
 ![Fluent BDD logo](https://raw.githubusercontent.com/theangrydev/fluent-bdd/master/logo.png)
 
+## Retired: use Kensa instead
+
+fluent-bdd is no longer maintained. For new tests, use [Kensa](https://github.com/kensa-dev/kensa). Its tests read the
+same way, and it makes an HTML report of them without needing YatSpec:
+
+```java
+class ExampleTest implements KensaTest, WithAssertJ {
+
+    @Test
+    void assertionTest() {
+        given(theWeather().is("light rain").inCity("London"));
+        when(theUserRequestsTheWeather().forCity("London"));
+        then(theResponse()).isEqualTo("There is light rain in London");
+        and(theNumberOfRequests()).isEqualTo(1);
+    }
+}
+```
+
+| In fluent-bdd | In Kensa |
+| ------------- | -------- |
+| JUnit 4 | JUnit 5 or later, on Java 17 or later. There is no JUnit 4 support |
+| `WithFluentBdd` and its rule | `KensaTest`, with `WithAssertJ` or `WithHamcrest` |
+| `Given` | `Action<GivensContext>` |
+| `When`, which returns the result | `Action<ActionContext>`, which stores the result in a field or in `context.getOutputs()` |
+| `ThenAssertion` | A collector such as `StringStateCollector`, which reads the result back |
+
+One thing to know before you move: fluent-bdd fails a test whose steps are in the wrong order, or that has two `when`
+steps, or no `then`, or that uses the same step object twice when it holds state. Kensa 1.0.4 has no such check.
+
+Version 8.2.2 stays on Maven Central, so existing builds keep working. The rest of this page describes that version.
+
+## About fluent-bdd
+
 [![Maven Central](https://img.shields.io/maven-central/v/io.github.theangrydev.fluentbdd/all.svg)](https://mvnrepository.com/artifact/io.github.theangrydev.fluentbdd/all)
-[![Javadoc](http://javadoc-badge.appspot.com/io.github.theangrydev.fluentbdd/all.svg?label=javadoc)](http://javadoc-badge.appspot.com/io.github.theangrydev.fluentbdd/all)
-[![Gitter](https://badges.gitter.im/fluent-bdd/Lobby.svg)](https://gitter.im/fluent-bdd/Lobby?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge)
-
-[![Build Status](https://travis-ci.org/theangrydev/fluent-bdd.svg?branch=master)](https://travis-ci.org/theangrydev/fluent-bdd)
 [![codecov](https://codecov.io/gh/theangrydev/fluent-bdd/branch/master/graph/badge.svg)](https://codecov.io/gh/theangrydev/fluent-bdd)
-[![Codacy Badge](https://api.codacy.com/project/badge/Grade/93ca6effd928494a92b974ca585a9b2a)](https://www.codacy.com/app/liam-williams/fluent-bdd?utm_source=github.com&amp;utm_medium=referral&amp;utm_content=theangrydev/fluent-bdd&amp;utm_campaign=Badge_Grade)
-[![codebeat badge](https://codebeat.co/badges/d3718741-f398-41e0-a8d8-d2cb40c8a4d9)](https://codebeat.co/projects/github-com-theangrydev-fluent-bdd)
-
-[![Quality Gate](https://sonarcloud.io/api/project_badges/quality_gate?project=io.github.theangrydev.fluentbdd:fluent-bdd)](https://sonarcloud.io/dashboard?id=io.github.theangrydev.fluentbdd:fluent-bdd)
 
 [Example:](https://github.com/theangrydev/fluent-bdd/blob/master/yatspec-extensions/src/test/java/acceptance/ExampleTest.java)
 ```java
